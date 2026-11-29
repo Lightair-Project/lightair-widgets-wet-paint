@@ -1,12 +1,13 @@
-# Registers a release with Lightair's catalog: this workflow is the package's trusted publisher,
-# so it proves itself with GitHub's OIDC token instead of a stored token.
+# Registers a release with Lightair's catalog, or (no tag) refreshes the package's listing from
+# listing/. This workflow is the package's trusted publisher: it proves itself with GitHub's OIDC
+# token instead of a stored token.
 name: Register
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: The release's tag
-        required: true
+        description: The release's tag (empty refreshes the listing only)
+        required: false
 permissions:
   contents: read
   id-token: write
@@ -14,13 +15,20 @@ jobs:
   register:
     runs-on: ubuntu-latest
     steps:
-      - name: Register the release
+      - name: Register the release, or refresh the listing
         env:
           TAG: ${{ inputs.tag }}
           REPOSITORY: ${{ github.repository }}
+          PACKAGE: io.github.lightair-project.wet-paint
         run: |
           token=$(curl -sS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
             "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://packages.lightair.app" | jq -r .value)
-          body=$(jq -n --arg r "$REPOSITORY" --arg t "$TAG" '{repository: $r, tag: $t}')
-          curl -sS --fail-with-body -X POST https://packages.lightair.app/v1/versions \
+          if [ -n "$TAG" ]; then
+            body=$(jq -n --arg r "$REPOSITORY" --arg t "$TAG" '{repository: $r, tag: $t}')
+            url=https://packages.lightair.app/v1/versions
+          else
+            body='{}'
+            url="https://packages.lightair.app/v1/packages/$PACKAGE/listing"
+          fi
+          curl -sS --fail-with-body -X POST "$url" \
             -H "Authorization: Bearer $token" -H 'content-type: application/json' -d "$body"
