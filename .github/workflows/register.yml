@@ -1,0 +1,26 @@
+# Registers a release with Lightair's catalog: this workflow is the package's trusted publisher,
+# so it proves itself with GitHub's OIDC token instead of a stored token.
+name: Register
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The release's tag
+        required: true
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Register the release
+        env:
+          TAG: ${{ inputs.tag }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          token=$(curl -sS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://packages.lightair.app" | jq -r .value)
+          body=$(jq -n --arg r "$REPOSITORY" --arg t "$TAG" '{repository: $r, tag: $t}')
+          curl -sS --fail-with-body -X POST https://packages.lightair.app/v1/versions \
+            -H "Authorization: Bearer $token" -H 'content-type: application/json' -d "$body"

@@ -1,0 +1,55 @@
+{
+ "title": {
+  "type": "text",
+  "label": "Title",
+  "value": "Colours of the day",
+  "group": "Swatches"
+ },
+ "custom": {
+  "type": "textfield",
+  "label": "Your own colours (one per line: Name #hex, up to 5; empty uses the wash colours)",
+  "value": "",
+  "group": "Swatches"
+ },
+ "wash": {
+  "type": "dropdown",
+  "label": "Wash colours",
+  "value": "garden",
+  "options": {
+   "garden": "Garden",
+   "ocean": "Ocean",
+   "dusk": "Dusk"
+  },
+  "group": "Look"
+ },
+ "accent": {
+  "type": "colorpicker",
+  "label": "Underline accent",
+  "value": "#C2452D",
+  "group": "Look"
+ },
+ "textSize": {
+  "type": "slider",
+  "label": "Text size",
+  "value": 100,
+  "min": 80,
+  "max": 120,
+  "step": 5,
+  "group": "Look"
+ },
+ "plateOpacity": {
+  "type": "slider",
+  "label": "Paper opacity",
+  "value": 96,
+  "min": 70,
+  "max": 100,
+  "step": 2,
+  "group": "Look"
+ },
+ "reduceMotion": {
+  "type": "checkbox",
+  "label": "Reduce motion",
+  "value": false,
+  "group": "Look"
+ }
+}

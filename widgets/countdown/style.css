@@ -1,0 +1,31 @@
+@font-face{font-family:'Nunito';src:url(fonts/nunito-600-latin.woff) format('woff');font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:'Nunito';src:url(fonts/nunito-800-latin.woff) format('woff');font-weight:800;font-style:normal;font-display:block}
+@font-face{font-family:'Patrick Hand';src:url(fonts/patrick-hand-400-latin.woff) format('woff');font-weight:400;font-style:normal;font-display:block}
+/* The packs' shared base, put in front of every widget's own style.css when a pack is built. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img.emote { display: inline-block; vertical-align: middle; }
+/* Reduce motion (the widget's setting, or the computer's): entrances become short fades, and
+   nothing loops. A widget's own CSS can refine this under .reduce-motion. */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 160ms !important;
+}
+
+/* Wet Paint: paper plates with a pencil outline, watercolour washes, Nunito and Patrick Hand. */
+:root { --plate: rgba(251, 247, 238, .96); --fs: 1; --accent: #C2452D; }
+.w { font-family: 'Nunito', system-ui, sans-serif; color: #2B2A33; }
+.hand { font-family: 'Patrick Hand', cursive; font-weight: 400; letter-spacing: 1px; line-height: 1; }
+.u { border-bottom: 3px solid var(--accent); padding-bottom: 1px; }
+.pp { box-sizing: border-box; background: var(--plate); color: #2B2A33; border: 2.5px solid #3A3A3C; }
+.blob { border: 2.5px solid #3A3A3C; border-radius: 52% 48% 55% 45% / 47% 56% 44% 53%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: none; }
+.ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fill-svg { position: absolute; left: 0; top: 0; }
+
+.box { position: absolute; inset: 0; display: flex; align-items: center; }
+.card { width: 100%; height: 148px; padding: 10px 28px; display: flex; flex-direction: column; justify-content: center; line-height: 1; border-radius: 18px 28px 20px 30px / 26px 18px 28px 20px; }
+.ttl { font-size: calc(30px * var(--fs)); align-self: flex-start; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.time { font-size: calc(87px * var(--fs)); font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 6px; white-space: nowrap; }
+.time.done { font-size: calc(40px * var(--fs)); line-height: 1.15; }

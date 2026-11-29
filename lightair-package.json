@@ -1,0 +1,61 @@
+{
+ "id": "io.github.lightair-project.wet-paint",
+ "name": "Wet Paint",
+ "version": "1.0.0",
+ "lightair": ">=1.1 <2",
+ "licence": "MIT AND OFL-1.1",
+ "author": "Lightair",
+ "description": "Watercolour overlays for art and drawing streams: alerts that arrive as a paint splash, chat, recent events, a goal, countdown, ticker and socials, plus a working-on card, a timelapse progress bar, a commission queue and colour-of-the-day swatches, on paper with pencil outlines.",
+ "platforms": [
+  "macos",
+  "windows",
+  "ios",
+  "android"
+ ],
+ "contents": [
+  {
+   "kind": "widget",
+   "path": "widgets/alerts"
+  },
+  {
+   "kind": "widget",
+   "path": "widgets/chat"
+  },
+  {
+   "kind": "widget",
+   "path": "widgets/recent"
+  },
+  {
+   "kind": "widget",
+   "path": "widgets/goal"
+  },
+  {
+   "kind": "widget",
+   "path": "widgets/working-on"
+  },
+  {
+   "kind": "widget",
+   "path": "widgets/progress"
+  },
+  {
+   "kind": "widget",
+   "path": "widgets/queue"
+  },
+  {
+   "kind": "widget",
+   "path": "widgets/swatches"
+  },
+  {
+   "kind": "widget",
+   "path": "widgets/countdown"
+  },
+  {
+   "kind": "widget",
+   "path": "widgets/ticker"
+  },
+  {
+   "kind": "widget",
+   "path": "widgets/socials"
+  }
+ ]
+}

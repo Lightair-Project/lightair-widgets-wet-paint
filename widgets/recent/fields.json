@@ -1,0 +1,70 @@
+{
+ "title": {
+  "type": "text",
+  "label": "Title",
+  "value": "Lately",
+  "group": "Recent events"
+ },
+ "rows": {
+  "type": "slider",
+  "label": "Rows",
+  "value": 6,
+  "min": 2,
+  "max": 6,
+  "step": 1,
+  "group": "Recent events"
+ },
+ "kinds": {
+  "type": "dropdown",
+  "label": "Show",
+  "value": "all",
+  "options": {
+   "all": "Every kind",
+   "money": "Donations and cheers",
+   "subs": "Subs",
+   "follows": "Follows"
+  },
+  "group": "Recent events"
+ },
+ "wash": {
+  "type": "dropdown",
+  "label": "Wash colours",
+  "value": "garden",
+  "options": {
+   "garden": "Garden",
+   "ocean": "Ocean",
+   "dusk": "Dusk"
+  },
+  "group": "Look"
+ },
+ "accent": {
+  "type": "colorpicker",
+  "label": "Underline accent",
+  "value": "#C2452D",
+  "group": "Look"
+ },
+ "textSize": {
+  "type": "slider",
+  "label": "Text size",
+  "value": 100,
+  "min": 80,
+  "max": 120,
+  "step": 5,
+  "group": "Look"
+ },
+ "plateOpacity": {
+  "type": "slider",
+  "label": "Paper opacity",
+  "value": 96,
+  "min": 70,
+  "max": 100,
+  "step": 2,
+  "group": "Look"
+ },
+ "reduceMotion": {
+  "type": "checkbox",
+  "label": "Reduce motion",
+  "value": false,
+  "group": "Look"
+ }
+}

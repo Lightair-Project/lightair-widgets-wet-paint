@@ -1,0 +1,74 @@
+{
+ "title": {
+  "type": "text",
+  "label": "Title",
+  "value": "Commission queue",
+  "group": "Queue"
+ },
+ "list": {
+  "type": "textfield",
+  "label": "Commissions (one per line: name | what)",
+  "value": "Mochi | fox spirit portrait\nlumen | cover for a zine\nBramble | pet portrait, two cats\nSora | logo sketch, a mushroom\nTurboTaco | tiny tarot card",
+  "group": "Queue"
+ },
+ "rows": {
+  "type": "slider",
+  "label": "Rows shown",
+  "value": 5,
+  "min": 3,
+  "max": 6,
+  "step": 1,
+  "group": "Queue"
+ },
+ "next": {
+  "type": "button",
+  "label": "Finished one: next",
+  "group": "Queue"
+ },
+ "back": {
+  "type": "button",
+  "label": "Start again from the top",
+  "group": "Queue"
+ },
+ "wash": {
+  "type": "dropdown",
+  "label": "Wash colours",
+  "value": "garden",
+  "options": {
+   "garden": "Garden",
+   "ocean": "Ocean",
+   "dusk": "Dusk"
+  },
+  "group": "Look"
+ },
+ "accent": {
+  "type": "colorpicker",
+  "label": "Underline accent",
+  "value": "#C2452D",
+  "group": "Look"
+ },
+ "textSize": {
+  "type": "slider",
+  "label": "Text size",
+  "value": 100,
+  "min": 80,
+  "max": 120,
+  "step": 5,
+  "group": "Look"
+ },
+ "plateOpacity": {
+  "type": "slider",
+  "label": "Paper opacity",
+  "value": 96,
+  "min": 70,
+  "max": 100,
+  "step": 2,
+  "group": "Look"
+ },
+ "reduceMotion": {
+  "type": "checkbox",
+  "label": "Reduce motion",
+  "value": false,
+  "group": "Look"
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "label": {
+  "type": "text",
+  "label": "Label",
+  "value": "Working on",
+  "group": "Piece"
+ },
+ "piece": {
+  "type": "text",
+  "label": "Piece",
+  "value": "Kitsune at the Lantern Gate",
+  "group": "Piece"
+ },
+ "medium": {
+  "type": "text",
+  "label": "Medium",
+  "value": "Watercolour, cold-press",
+  "group": "Piece"
+ },
+ "step": {
+  "type": "number",
+  "label": "Step",
+  "value": 3,
+  "min": 1,
+  "max": 8,
+  "group": "Piece"
+ },
+ "steps": {
+  "type": "number",
+  "label": "Steps in all",
+  "value": 6,
+  "min": 1,
+  "max": 8,
+  "group": "Piece"
+ },
+ "stepName": {
+  "type": "text",
+  "label": "This step is",
+  "value": "base washes",
+  "group": "Piece"
+ },
+ "wash": {
+  "type": "dropdown",
+  "label": "Wash colours",
+  "value": "garden",
+  "options": {
+   "garden": "Garden",
+   "ocean": "Ocean",
+   "dusk": "Dusk"
+  },
+  "group": "Look"
+ },
+ "accent": {
+  "type": "colorpicker",
+  "label": "Underline accent",
+  "value": "#C2452D",
+  "group": "Look"
+ },
+ "textSize": {
+  "type": "slider",
+  "label": "Text size",
+  "value": 100,
+  "min": 80,
+  "max": 120,
+  "step": 5,
+  "group": "Look"
+ },
+ "plateOpacity": {
+  "type": "slider",
+  "label": "Paper opacity",
+  "value": 96,
+  "min": 70,
+  "max": 100,
+  "step": 2,
+  "group": "Look"
+ },
+ "reduceMotion": {
+  "type": "checkbox",
+  "label": "Reduce motion",
+  "value": false,
+  "group": "Look"
+ }
+}

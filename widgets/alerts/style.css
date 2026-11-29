@@ -1,0 +1,59 @@
+@font-face{font-family:'Nunito';src:url(fonts/nunito-600-latin.woff) format('woff');font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:'Nunito';src:url(fonts/nunito-800-latin.woff) format('woff');font-weight:800;font-style:normal;font-display:block}
+@font-face{font-family:'Patrick Hand';src:url(fonts/patrick-hand-400-latin.woff) format('woff');font-weight:400;font-style:normal;font-display:block}
+/* The packs' shared base, put in front of every widget's own style.css when a pack is built. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img.emote { display: inline-block; vertical-align: middle; }
+/* Reduce motion (the widget's setting, or the computer's): entrances become short fades, and
+   nothing loops. A widget's own CSS can refine this under .reduce-motion. */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 160ms !important;
+}
+
+/* Wet Paint: paper plates with a pencil outline, watercolour washes, Nunito and Patrick Hand. */
+:root { --plate: rgba(251, 247, 238, .96); --fs: 1; --accent: #C2452D; }
+.w { font-family: 'Nunito', system-ui, sans-serif; color: #2B2A33; }
+.hand { font-family: 'Patrick Hand', cursive; font-weight: 400; letter-spacing: 1px; line-height: 1; }
+.u { border-bottom: 3px solid var(--accent); padding-bottom: 1px; }
+.pp { box-sizing: border-box; background: var(--plate); color: #2B2A33; border: 2.5px solid #3A3A3C; }
+.blob { border: 2.5px solid #3A3A3C; border-radius: 52% 48% 55% 45% / 47% 56% 44% 53%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: none; }
+.ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fill-svg { position: absolute; left: 0; top: 0; }
+
+.stage { position: relative; width: 900px; height: 300px; }
+.art { position: absolute; inset: 0; opacity: 0; pointer-events: none; transform-origin: 50% 50%; }
+.art.on { opacity: 1; animation: wp-bloom .6s cubic-bezier(.2, .8, .3, 1) backwards; }
+.art.out { opacity: 0; transition: opacity .4s ease; }
+.art > svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.wsh { fill: var(--wash); }
+.pgm { stroke: var(--pg); }
+.paper { opacity: .96; }
+.wi0 { --wash: var(--w0); --pg: var(--p0); --aw: var(--w2); }
+.wi1 { --wash: var(--w1); --pg: var(--p1); --aw: var(--w3); }
+.wi2 { --wash: var(--w2); --pg: var(--p2); --aw: var(--w0); }
+.wi3 { --wash: var(--w3); --pg: var(--p3); --aw: var(--w1); }
+html[data-splash="false"] #splash { display: none; }
+html:not([data-splash="false"]) #plate { display: none; }
+.pen { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.on .pen { animation: wp-draw .4s ease-out backwards; }
+.txt { position: absolute; left: 150px; top: 76px; width: 610px; height: 148px; display: flex; align-items: center; gap: 22px; }
+.side { width: 104px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.chip { width: 76px; height: 76px; background: #FBF7EE; }
+.word { font-size: calc(26px * var(--fs)); text-transform: uppercase; }
+.body { flex: 1; min-width: 0; line-height: 1.1; }
+.name { font-size: calc(44px * var(--fs)); font-weight: 800; padding-bottom: 3px; }
+.head { font-size: calc(29px * var(--fs)); font-weight: 800; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.head span { background: var(--aw); padding: 0 6px 1px; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.msg { font-size: calc(24px * var(--fs)); font-weight: 600; line-height: 1.2; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.msg:empty { display: none; }
+.msg img.emote { height: 1.3em; vertical-align: -.25em; }
+.reduce-motion .art.on { animation: wp-fade .2s backwards; }
+.reduce-motion .on .pen { animation: none; }
+.reduce-motion .art.out { transition: opacity .2s ease; }
+@keyframes wp-bloom { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+@keyframes wp-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes wp-fade { from { opacity: 0; } to { opacity: 1; } }

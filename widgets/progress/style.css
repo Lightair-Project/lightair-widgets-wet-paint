@@ -1,0 +1,35 @@
+@font-face{font-family:'Nunito';src:url(fonts/nunito-600-latin.woff) format('woff');font-weight:600;font-style:normal;font-display:block}
+@font-face{font-family:'Nunito';src:url(fonts/nunito-800-latin.woff) format('woff');font-weight:800;font-style:normal;font-display:block}
+@font-face{font-family:'Patrick Hand';src:url(fonts/patrick-hand-400-latin.woff) format('woff');font-weight:400;font-style:normal;font-display:block}
+/* The packs' shared base, put in front of every widget's own style.css when a pack is built. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img.emote { display: inline-block; vertical-align: middle; }
+/* Reduce motion (the widget's setting, or the computer's): entrances become short fades, and
+   nothing loops. A widget's own CSS can refine this under .reduce-motion. */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 160ms !important;
+}
+
+/* Wet Paint: paper plates with a pencil outline, watercolour washes, Nunito and Patrick Hand. */
+:root { --plate: rgba(251, 247, 238, .96); --fs: 1; --accent: #C2452D; }
+.w { font-family: 'Nunito', system-ui, sans-serif; color: #2B2A33; }
+.hand { font-family: 'Patrick Hand', cursive; font-weight: 400; letter-spacing: 1px; line-height: 1; }
+.u { border-bottom: 3px solid var(--accent); padding-bottom: 1px; }
+.pp { box-sizing: border-box; background: var(--plate); color: #2B2A33; border: 2.5px solid #3A3A3C; }
+.blob { border: 2.5px solid #3A3A3C; border-radius: 52% 48% 55% 45% / 47% 56% 44% 53%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: none; }
+.ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fill-svg { position: absolute; left: 0; top: 0; }
+
+.card { position: relative; width: 700px; height: 140px; }
+.paper { opacity: .96; }
+#fill { transition: width .6s cubic-bezier(.2, .8, .2, 1); }
+#head { transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.top { position: absolute; left: 30px; top: 20px; right: 30px; display: flex; justify-content: space-between; align-items: baseline; line-height: 1; gap: 16px; }
+.ttl { font-size: calc(24px * var(--fs)); letter-spacing: 2px; min-width: 0; text-transform: uppercase; }
+.pct { font-size: calc(36px * var(--fs)); font-weight: 800; flex: none; }
+.st { position: absolute; top: 100px; font-size: calc(24px * var(--fs)); }
+.s0 { left: 30px; } .s1 { left: 243px; transform: translateX(-50%); } .s2 { left: 457px; transform: translateX(-50%); } .s3 { left: 670px; transform: translateX(-100%); }
